@@ -10,6 +10,8 @@ import pkits.utils.ItemFactory;
 import pkits.utils.Placeholders;
 import pkits.utils.TimeFormat;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -21,9 +23,24 @@ public class InputManager {
 
     private final PKitsPlugin plugin;
     private final Map<UUID, PendingInput> pending = new ConcurrentHashMap<>();
+    private final List<String> simbolosPermitidos = new ArrayList<>();
 
     public InputManager(PKitsPlugin plugin) {
         this.plugin = plugin;
+        carregarSimbolosPermitidos();
+    }
+
+    private void carregarSimbolosPermitidos() {
+        var cfg = plugin.getConfig();
+        if (!cfg.contains("textura.simbolos-permitidos")) {
+            return;
+        }
+        List<String> lista = cfg.getStringList("textura.simbolos-permitidos");
+        for (String s : lista) {
+            if (s != null && !s.isBlank()) {
+                simbolosPermitidos.add(s.trim());
+            }
+        }
     }
 
     public void request(UUID playerId, String kitId, InputType type) {
@@ -89,7 +106,34 @@ public class InputManager {
                 }
                 kit.setIcon(material);
             }
-            case TEXTURA -> kit.setTextureChar(text);
+            case TEXTURA -> {
+                if (!textoEhSimboloValido(text)) {
+                    return false;
+                }
+                kit.setTextureChar(text);
+            }
+        }
+        return true;
+    }
+
+    private boolean textoEhSimboloValido(String text) {
+        if (text == null || text.isBlank()) {
+            return false;
+        }
+        // Deve ser apenas um caractere (ou poucos) e nao alfanumerico
+        String t = text.trim();
+        if (t.length() > 2) {
+            return false;
+        }
+        for (int i = 0; i < t.length(); i++) {
+            char c = t.charAt(i);
+            if (Character.isLetterOrDigit(c)) {
+                return false;
+            }
+        }
+        // Se houver simbolos permitidos configurados, deve estar na lista
+        if (!simbolosPermitidos.isEmpty()) {
+            return simbolosPermitidos.contains(t);
         }
         return true;
     }

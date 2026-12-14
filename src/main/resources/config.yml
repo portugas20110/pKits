@@ -281,6 +281,12 @@ resource-pack:
   url: ""
   hash: ""
 
+# Caracteres/simbolos permitidos para textura de kit.
+# Deixe vazio para aceitar qualquer simbolo (nao alfanumerico).
+# Exemplo: [★, ◆, ♦, ♠, ♥, ♣, ⚔, ✦, ✧, ☆, ★, ☾, ☽]
+textura:
+  simbolos-permitidos: []
+
 # Importação única dos cooldowns do PlayerKits / PlayerKits2.
 # Deixe as pastas de dados antigas em plugins/ e reinicie o servidor uma vez.
 # Depois da importação, pode remover os arquivos/pastas antigas.
