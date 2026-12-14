@@ -125,9 +125,11 @@ public class InputManager {
         if (t.length() > 2) {
             return false;
         }
+        // Rejeita apenas letras/numeros ASCII (A-Z, a-z, 0-9).
+        // Simbolos unicode como ꔣ, ★, ◆, ♦ sao permitidos.
         for (int i = 0; i < t.length(); i++) {
             char c = t.charAt(i);
-            if (Character.isLetterOrDigit(c)) {
+            if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9')) {
                 return false;
             }
         }
