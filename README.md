@@ -53,6 +53,9 @@ Opcionalmente, a armadura do kit pode ser equipada automaticamente ao resgatar.
 ### Importação do PlayerKits
 Importa os cooldowns antigos do PlayerKits / PlayerKits2 automaticamente na inicialização ou via comando `/kit importar`.
 
+### Caractere de textura (Resource Pack)
+Cada kit pode ter um caractere de textura personalizado que aparece antes do nome no menu (ex: ★, ◆, ♦). O jogador precisa ter o resource pack do servidor instalado para que o caractere seja renderizado com a textura personalizada. Configure a URL do resource pack em `config.yml > resource-pack`.
+
 ---
 
 ## Comandos
@@ -125,6 +128,13 @@ migration:
   sources:
     - PlayerKits
     - PlayerKits2
+
+# URL do resource pack do servidor (opcional)
+# Os jogadores precisam aceitar o resource pack para ver
+# as texturas dos caracteres nos nomes dos kits.
+resource-pack:
+  url: ""
+  hash: ""
 ```
 
 ---

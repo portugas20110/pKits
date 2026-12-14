@@ -7,7 +7,8 @@ public enum InputType {
     COOLDOWN("cooldown"),
     PERMISSION("permission"),
     ICON("icon"),
-    SHULKER_NAME("shulker-name");
+    SHULKER_NAME("shulker-name"),
+    TEXTURA("textura");
 
     private final String key;
 

@@ -69,6 +69,7 @@ public class KitManager {
             kit.setShulker(section.getBoolean("shulker"));
             kit.setGlow(section.getBoolean("glow"));
             kit.setShulkerName(section.getString("shulker-name", ""));
+            kit.setTextureChar(section.getString("texture-char", ""));
             kit.setIcon(ItemFactory.material(section.getString("icon"), Material.CHEST));
             kit.setSlot(section.getInt("slot"));
             kit.setItems(readItems(section.getConfigurationSection("items")));
@@ -90,6 +91,7 @@ public class KitManager {
             yaml.set(base + ".shulker", kit.isShulker());
             yaml.set(base + ".glow", kit.isGlow());
             yaml.set(base + ".shulker-name", kit.getShulkerName());
+            yaml.set(base + ".texture-char", kit.getTextureChar());
             yaml.set(base + ".icon", kit.getIcon().name());
             yaml.set(base + ".slot", kit.getSlot());
             writeItems(yaml, base + ".items", kit.getItems());

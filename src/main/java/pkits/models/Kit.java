@@ -17,6 +17,7 @@ public class Kit {
     private String displayName;
     private String permission;
     private String shulkerName = "";
+    private String textureChar = "";
     private long cooldown;
     private boolean autoEquip;
     private boolean shulker;
@@ -57,6 +58,14 @@ public class Kit {
 
     public void setShulkerName(String shulkerName) {
         this.shulkerName = shulkerName;
+    }
+
+    public String getTextureChar() {
+        return textureChar;
+    }
+
+    public void setTextureChar(String textureChar) {
+        this.textureChar = textureChar == null ? "" : textureChar;
     }
 
     public String getPermission() {

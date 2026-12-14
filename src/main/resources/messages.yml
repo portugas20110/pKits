@@ -49,6 +49,7 @@ prompt:
   permission: "<click:suggest_command:'/kit valor '><yellow>Digite a permissão do kit ou <white>nenhuma<yellow> para remover. Também funciona com <white>/kit valor [texto]<yellow>. <gray>(clique aqui para preencher)"
   icon: "<click:suggest_command:'/kit valor '><yellow>Digite o nome do material do ícone, por exemplo <white>DIAMOND_SWORD<yellow>. Também funciona com <white>/kit valor [material]<yellow>. <gray>(clique aqui para preencher)"
   shulker-name: "<click:suggest_command:'/kit valor '><yellow>Digite o nome da Shulker Box (aceita MiniMessage, <white>%index%<yellow> e <white>%boxes%<yellow>) ou use <white>/kit valor [texto]<yellow>. Digite <white>nenhuma<yellow> para usar o padrão. <gray>(clique aqui para preencher)"
+  textura: "<click:suggest_command:'/kit valor '><yellow>Digite o caractere de textura (ex: ★, ◆, ♦) ou use <white>/kit valor [texto]<yellow>. <gray>Este caractere aparecerá antes do nome do kit no menu. <gray>(clique aqui para preencher)"
 
 input:
   cancel-word: "cancelar"

@@ -31,14 +31,18 @@ public final class KitItems {
             cooldown = plugin.formatTime(kit.getCooldown());
         }
         String permission = kit.getPermission().isEmpty() ? menu.getString("permission-none", "") : kit.getPermission();
+        String name = kit.getTextureChar().isEmpty()
+                ? kit.getDisplayName()
+                : kit.getTextureChar() + " " + kit.getDisplayName();
         return Placeholders.of(
                 "%status%", menu.getString("status." + status.getKey(), status.getKey()),
                 "%remaining%", remaining > 0L ? plugin.formatTime(remaining) : "",
-                "%kit-name%", kit.getDisplayName(),
+                "%kit-name%", name,
                 "%kit-id%", kit.getId(),
                 "%cooldown%", cooldown,
                 "%permission%", permission,
-                "%items%", String.valueOf(kit.getItems().size()));
+                "%items%", String.valueOf(kit.getItems().size()),
+                "%texture-char%", kit.getTextureChar());
     }
 
     public static ItemStack icon(PKitsPlugin plugin, Player player, Kit kit) {

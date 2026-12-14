@@ -89,6 +89,7 @@ public class InputManager {
                 }
                 kit.setIcon(material);
             }
+            case TEXTURA -> kit.setTextureChar(text);
         }
         return true;
     }

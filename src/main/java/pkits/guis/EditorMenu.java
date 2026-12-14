@@ -93,7 +93,8 @@ public class EditorMenu extends MenuHolder {
                 "%lore-lines%", String.valueOf(kit.getLore().size()),
                 "%items%", String.valueOf(kit.getItems().size()),
                 "%preview-items%", String.valueOf(kit.getResolvedPreview().size()),
-                "%preview-mode%", editor.getString(kit.isCustomPreview() ? "states.custom-preview" : "states.default-preview", ""));
+                "%preview-mode%", editor.getString(kit.isCustomPreview() ? "states.custom-preview" : "states.default-preview", ""),
+                "%texture-char%", kit.getTextureChar().isEmpty() ? editor.getString("texture-char-default", "") : kit.getTextureChar());
     }
 
     private String state(ConfigurationSection editor, boolean value) {
@@ -112,6 +113,7 @@ public class EditorMenu extends MenuHolder {
         }
         switch (id) {
             case "name" -> prompt(player, InputType.NAME);
+            case "textura" -> prompt(player, InputType.TEXTURA);
             case "lore" -> handleLore(player, event);
             case "cooldown" -> prompt(player, InputType.COOLDOWN);
             case "permission" -> prompt(player, InputType.PERMISSION);
