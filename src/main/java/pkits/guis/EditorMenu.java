@@ -109,6 +109,7 @@ public class EditorMenu extends MenuHolder {
         }
         String id = buttons.get(event.getRawSlot());
         if (id == null) {
+            plugin.getLogger().warning("[pKits] Clique em slot não mapeado: " + event.getRawSlot());
             return;
         }
         switch (id) {
