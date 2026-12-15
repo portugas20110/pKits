@@ -15,6 +15,7 @@ import pkits.utils.SoundUtil;
 
 import java.io.File;
 import java.io.IOException;
+import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
@@ -160,8 +161,8 @@ public class KitManager {
             // Kit sem permissão definida: qualquer um pode resgatar (comportamento aberto)
             allowed = true;
         } else {
-            // Kit com permissão definida: apenas quem tem essa permissão ou bypass
-            allowed = player.hasPermission(kitPerm)
+            // Kit com permissão definida: apenas quem tem essa permissão direta (não herdada) ou bypass
+            allowed = hasDirectPermission(player, kitPerm)
                     || player.hasPermission("pkits.bypass.permission");
         }
         if (!allowed) {
@@ -178,6 +179,52 @@ public class KitManager {
             return ClaimStatus.ON_COOLDOWN;
         }
         return ClaimStatus.AVAILABLE;
+    }
+
+    /**
+     * Verifica se o jogador tem a permissão DIRETAMENTE (não herdada de grupo pai).
+     * Usa LuckPerms API via reflexão quando disponível; fallback para player.hasPermission()
+     * caso contrário.
+     */
+    private boolean hasDirectPermission(Player player, String permission) {
+        try {
+            Class<?> lpClass = Class.forName("net.luckperms.api.LuckPerms");
+            Object api = lpClass.getMethod("getApi").invoke(null);
+            if (api == null) {
+                return player.hasPermission(permission);
+            }
+            Object userManager = api.getClass().getMethod("getUserManager").invoke(api);
+            Object user = userManager.getClass().getMethod("getUser", java.util.UUID.class)
+                    .invoke(userManager, player.getUniqueId());
+            if (user == null) {
+                return player.hasPermission(permission);
+            }
+            Object nodeOpt = user.getClass().getMethod("getNodeValue", String.class)
+                    .invoke(user, permission);
+            if (nodeOpt == null) {
+                return player.hasPermission(permission);
+            }
+            // Optional.isPresent()
+            Method isPresent = nodeOpt.getClass().getMethod("isPresent");
+            boolean present = (Boolean) isPresent.invoke(nodeOpt);
+            if (!present) {
+                return player.hasPermission(permission);
+            }
+            // Optional.get()
+            Method get = nodeOpt.getClass().getMethod("get");
+            Object node = get.invoke(nodeOpt);
+            // Node.isDirect()
+            Method isDirectMethod = node.getClass().getMethod("isDirect");
+            boolean isDirectResult = (Boolean) isDirectMethod.invoke(node);
+            if (isDirectResult) {
+                return true;
+            }
+            return false;
+        } catch (Exception e) {
+            // Qualquer erro (LuckPerms não instalado, classe não encontrada, etc.)
+            // fallback para player.hasPermission()
+            return player.hasPermission(permission);
+        }
     }
 
     public void claim(Player player, Kit kit) {

@@ -68,13 +68,11 @@ public final class ItemFactory {
             meta.lore(lines);
         }
         if (glow) {
-            meta.addEnchant(Enchantment.UNBREAKING, 1, true);
+            // Apenas brilho visual, sem encantamento real no item
             meta.setEnchantmentGlintOverride(true);
+            meta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
         }
         for (ItemFlag flag : ItemFlag.values()) {
-            if (glow && flag == ItemFlag.HIDE_ENCHANTS) {
-                continue;
-            }
             meta.addItemFlags(flag);
         }
         item.setItemMeta(meta);
