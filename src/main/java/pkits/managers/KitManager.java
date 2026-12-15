@@ -154,9 +154,18 @@ public class KitManager {
     }
 
     public ClaimStatus status(Player player, Kit kit) {
-        boolean allowed = kit.getPermission().isEmpty()
-                || player.hasPermission(kit.getPermission())
-                || player.hasPermission("pkits.bypass.permission");
+        String kitPerm = kit.getPermission();
+        boolean allowed;
+        if (kitPerm.isEmpty()) {
+            // Kit sem permissão definida: apenas admins ou bypass podem resgatar.
+            // Impede que jogador com permissão de um único kit resgate todos os
+            // kits que não têm permissão configurada.
+            allowed = player.hasPermission("pkits.admin")
+                    || player.hasPermission("pkits.bypass.permission");
+        } else {
+            allowed = player.hasPermission(kitPerm)
+                    || player.hasPermission("pkits.bypass.permission");
+        }
         if (!allowed) {
             return ClaimStatus.NO_PERMISSION;
         }
