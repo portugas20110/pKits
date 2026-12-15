@@ -199,25 +199,20 @@ public class KitManager {
             if (user == null) {
                 return player.hasPermission(permission);
             }
-            Object nodeOpt = user.getClass().getMethod("getNodeValue", String.class)
-                    .invoke(user, permission);
-            if (nodeOpt == null) {
+            // user.nodes() retorna uma Collection<Node> com todos os nós DIRETOS do usuário
+            Object nodes = user.getClass().getMethod("nodes").invoke(user);
+            if (nodes == null) {
                 return player.hasPermission(permission);
             }
-            // Optional.isPresent()
-            Method isPresent = nodeOpt.getClass().getMethod("isPresent");
-            boolean present = (Boolean) isPresent.invoke(nodeOpt);
-            if (!present) {
-                return player.hasPermission(permission);
-            }
-            // Optional.get()
-            Method get = nodeOpt.getClass().getMethod("get");
-            Object node = get.invoke(nodeOpt);
-            // Node.isDirect()
-            Method isDirectMethod = node.getClass().getMethod("isDirect");
-            boolean isDirectResult = (Boolean) isDirectMethod.invoke(node);
-            if (isDirectResult) {
-                return true;
+            for (Object node : (Iterable<?>) nodes) {
+                Method getPermission = node.getClass().getMethod("getPermission");
+                String nodePermission = (String) getPermission.invoke(node);
+                if (permission.equals(nodePermission)) {
+                    boolean isDirect = (Boolean) node.getClass().getMethod("isDirect").invoke(node);
+                    if (isDirect) {
+                        return true;
+                    }
+                }
             }
             return false;
         } catch (Exception e) {
