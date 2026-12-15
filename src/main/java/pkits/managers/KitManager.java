@@ -157,12 +157,10 @@ public class KitManager {
         String kitPerm = kit.getPermission();
         boolean allowed;
         if (kitPerm.isEmpty()) {
-            // Kit sem permissão definida: apenas admins ou bypass podem resgatar.
-            // Impede que jogador com permissão de um único kit resgate todos os
-            // kits que não têm permissão configurada.
-            allowed = player.hasPermission("pkits.admin")
-                    || player.hasPermission("pkits.bypass.permission");
+            // Kit sem permissão definida: qualquer um pode resgatar (comportamento aberto)
+            allowed = true;
         } else {
+            // Kit com permissão definida: apenas quem tem essa permissão ou bypass
             allowed = player.hasPermission(kitPerm)
                     || player.hasPermission("pkits.bypass.permission");
         }
